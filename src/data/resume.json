@@ -3,19 +3,58 @@
   "title": "Java Full Stack Engineer | Spring Boot, React, Python & GenAI",
   "location": "Bengaluru, India",
   "email": "madhumankatha@gmail.com",
+  "avatar": "src/images/profile.jpg",
   "resumePdf": "assets/resume.pdf",
   "summary": "Java Full Stack Engineer with 5+ years of experience building Spring Boot microservices, REST/SOAP APIs, event-driven Kafka/JMS pipelines, and React front ends—plus 1 year engineering production GenAI systems with LangChain, LangGraph, MCP servers, and self-hosted RAG.",
   "about": "I design and ship resilient backend services and modern web applications with Java 8/17/21, Spring Boot, Hibernate/JPA, and React. Over 5+ years at Globalsoft Inc., I delivered 30%–50% performance gains on enterprise data connectors, containerized and shipped 10 microservices to Kubernetes via Helm and Argo CD, and built event-driven integrations across Oracle and Elasticsearch. Recently, I have focused on applied GenAI—building a WS-Security-authenticated MCP server for internal AI agents, deploying CPU-optimized quantized LLMs with llama.cpp and RAG pipelines, and leveraging GitHub Copilot alongside thorough code review and automated testing.",
+  "stats": [
+    {
+      "value": "5+ Yrs",
+      "label": "Full-Stack Java"
+    },
+    {
+      "value": "10+",
+      "label": "K8s Microservices"
+    },
+    {
+      "value": "30–50%",
+      "label": "Throughput Gains"
+    }
+  ],
   "social": [
     {
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/mahendra-t-bit"
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/mahendra-t-bit/"
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/Madhumankatha"
+      "icon": "github",
+      "url": "https://github.com/madhumankatha/"
+    },
+    {
+      "label": "X (@t_mahendra11048)",
+      "icon": "x",
+      "url": "https://x.com/t_mahendra11048"
+    },
+    {
+      "label": "Google Dev",
+      "icon": "googledev",
+      "url": "https://g.dev/madhumankatha"
     }
   ],
+  "developerProfile": {
+    "title": "Google Developer Profile & Badges",
+    "handle": "g.dev/madhumankatha",
+    "url": "https://g.dev/madhumankatha",
+    "description": "Explore my verified Google Developer profile, completed learning pathways, and earned technical badges.",
+    "badges": [
+      "Google Developer Program",
+      "Cloud & GenAI Pathways",
+      "Android & Web Ecosystem",
+      "Verified Developer Profile"
+    ]
+  },
   "experience": [
     {
       "role": "Software Engineer",

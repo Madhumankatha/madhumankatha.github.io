@@ -1,0 +1,16 @@
+[
+  {
+    "title": "AI DevOps Assistant – Agentic Incident Investigation",
+    "description": "REST API service where a local LLM agent investigates production incidents using 7 read-only diagnostic tools and outputs root-cause analysis as validated JSON. Runs 100% on CPU with zero external APIs, featuring health/readiness probes, structured logging, and a 13-test pytest suite.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "llama.cpp",
+      "Docker",
+      "pytest"
+    ],
+    "repo": "https://github.com/Madhumankatha/ai-devops-assistant",
+    "demo": ""
+  }
+]

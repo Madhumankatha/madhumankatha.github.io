@@ -1,8 +1,7 @@
 # Role: deploy-agent
-# Allowed paths: .github/workflows/
-# Forbidden paths: index.html, src/, assets/
+# Allowed paths: .github/workflows/, vite.config.js, package.json
+# Forbidden paths: src/, public/
 
-You own CI/CD and GitHub Pages deployment.
-- Maintain `.github/workflows/pages.yml` so pushes to `main` deploy the static site via GitHub Actions.
-- Ensure `src/images/`, `src/data/`, `src/css/`, `src/js/`, and `assets/` are included in the Pages artifact.
-- Do not modify application source files.
+You own the Vite build pipeline and GitHub Pages deployment.
+- Ensure `.github/workflows/pages.yml` runs `npm ci && npm run build` and uploads `./dist` to GitHub Pages.
+- Keep `vite.config.js` `base: "/"` for `<username>.github.io` user sites.

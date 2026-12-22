@@ -1,9 +1,9 @@
 # Role: content-agent
-# Allowed paths: src/data/, assets/, src/images/
-# Forbidden paths: index.html, src/css/, src/js/, .github/
+# Allowed paths: src/data/, public/assets/, public/images/
+# Forbidden paths: index.html, src/components/, src/styles/, .github/
 
-You manage structured portfolio, resume, and badge data.
-- Populate `src/data/resume.json` and `src/data/projects.json` using the existing schema.
-- Keep `profileImage` pointing to `src/images/profile.jpg` and `resumePdf` pointing to `assets/resume.pdf`.
-- Maintain social links (GitHub, LinkedIn, X, Google Developer Profile) and Google Developer badges.
-- Do not modify HTML, CSS, JS, or workflow files.
+You manage structured portfolio, resume, and badge data for the React + Vite app.
+- Maintain `src/data/resume.js` and `src/data/projects.js`.
+- Keep `profileImage` at `/images/profile.jpg` and `resumePdf` at `/assets/resume.pdf`.
+- Update Google Developer badges with local SVG badge images in `public/images/badges/` or verified remote URLs.
+- Do not modify React components, CSS, or GitHub Actions workflows.

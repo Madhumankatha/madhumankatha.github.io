@@ -74,8 +74,9 @@ function renderResume(resume) {
   }
 
   const avatarEl = document.getElementById("profile-avatar");
-  if (avatarEl && resume.avatar) {
-    avatarEl.src = resume.avatar;
+  const avatarSrc = resume.profileImage || resume.avatar;
+  if (avatarEl && avatarSrc) {
+    avatarEl.src = avatarSrc;
     avatarEl.alt = `${resume.name} profile photo`;
   }
 
@@ -125,8 +126,14 @@ function renderResume(resume) {
     })
     .join("");
 
+  const dev = resume.developerProfile || {};
+  const badgeItems = Array.isArray(resume.badges)
+    ? resume.badges
+    : Array.isArray(dev.badges)
+      ? dev.badges
+      : [];
+
   if (resume.developerProfile) {
-    const dev = resume.developerProfile;
     const titleEl = document.getElementById("gdev-title");
     const handleEl = document.getElementById("gdev-handle");
     const linkEl = document.getElementById("gdev-link");
@@ -139,11 +146,51 @@ function renderResume(resume) {
     if (linkEl && dev.url) linkEl.href = dev.url;
     if (pillEl && dev.url) pillEl.href = dev.url;
     if (descEl && dev.description) descEl.textContent = dev.description;
-    if (badgesEl && Array.isArray(dev.badges)) {
-      badgesEl.innerHTML = dev.badges
-        .map((badge) => `<span class="badge-chip">${escapeHtml(badge)}</span>`)
+    if (badgesEl && badgeItems.length > 0) {
+      badgesEl.innerHTML = badgeItems
+        .map((badge) => {
+          const label = typeof badge === "string" ? badge : badge.title || badge.name || badge.label || "";
+          return `<span class="badge-chip">${escapeHtml(label)}</span>`;
+        })
         .join("");
     }
+  }
+
+  const badgesGridEl = document.getElementById("badges-grid");
+  if (badgesGridEl && badgeItems.length > 0) {
+    const fallbackUrl = dev.url || "https://g.dev/madhumankatha";
+    badgesGridEl.innerHTML = badgeItems
+      .map((badge) => {
+        if (typeof badge === "string") {
+          return `
+          <article class="card badge-card">
+            <div class="card-header">
+              <h3 class="card-title">${escapeHtml(badge)}</h3>
+              <span class="badge-chip">Google Dev</span>
+            </div>
+            <p class="card-meta">Verified Developer Pathway</p>
+            <div class="project-links">
+              <a href="${escapeHtml(fallbackUrl)}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">View Profile ↗</a>
+            </div>
+          </article>`;
+        }
+        const title = badge.title || badge.name || badge.label || "Developer Badge";
+        const issuer = badge.issuer || badge.category || "Google Developer Program";
+        const desc = badge.description || "";
+        const url = badge.url || fallbackUrl;
+        return `
+        <article class="card badge-card">
+          <div class="card-header">
+            <h3 class="card-title">${escapeHtml(title)}</h3>
+            <span class="badge-chip">${escapeHtml(issuer)}</span>
+          </div>
+          ${desc ? `<p>${escapeHtml(desc)}</p>` : ""}
+          <div class="project-links">
+            <a href="${escapeHtml(url)}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">View Badge ↗</a>
+          </div>
+        </article>`;
+      })
+      .join("");
   }
 
   const expEl = document.getElementById("experience-list");
